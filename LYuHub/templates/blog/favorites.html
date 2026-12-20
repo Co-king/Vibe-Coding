@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}个人收藏 | 林雨 | LYuHub{% endblock %}
+
+{% block content %}
+<main class="content-section category-page">
+  <div class="section-title-row">
+    <h1 class="section-heading">个人收藏</h1>
+    <a class="more-link" href="{% url 'home' %}#favorites">返回首页</a>
+  </div>
+  <div class="content-list category-list">
+    {% include "blog/includes/favorite_cards.html" %}
+  </div>
+</main>
+{% endblock %}

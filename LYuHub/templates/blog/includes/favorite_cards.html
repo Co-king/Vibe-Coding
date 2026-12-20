@@ -1,0 +1,18 @@
+{% for favorite in favorites %}
+  {% if favorite %}
+  <article class="content-item">
+    <a class="post-card-link favorite-card-link" href="{{ favorite.url }}" target="_blank" rel="noopener noreferrer">
+      {% if favorite.cover_image %}
+        <img class="post-card-cover" src="{{ favorite.get_cover_url }}" alt="" loading="lazy">
+      {% endif %}
+      <span class="favorite-card-title">{{ favorite.title }}</span>
+      {% for label in favorite.category_labels %}
+        <span class="content-meta post-category-label">{{ label }}</span>
+      {% endfor %}
+    </a>
+  </article>
+  {% else %}
+  <article class="content-item empty-card"><span class="empty-state">暂无内容</span></article>
+  {% endif %}
+{% empty %}<p class="empty-state">暂无内容</p>
+{% endfor %}

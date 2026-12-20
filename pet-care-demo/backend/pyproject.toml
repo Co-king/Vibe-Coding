@@ -1,0 +1,56 @@
+[project]
+name = "pet-care-backend"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "openadmin==0.7.24",
+    "aiomysql>=0.2,<1",
+    "alembic>=1.13,<2",
+    "bcrypt>=4,<5",
+    "cryptography>=42",
+    "email-validator>=2,<3",
+    "fastapi>=0.115,<1",
+    "passlib>=1.7.4,<2",
+    "pydantic>=2.8,<3",
+    "pydantic-settings>=2.4,<3",
+    "python-jose[cryptography]>=3.4,<4",
+    "redis>=5,<7",
+    "boto3>=1.35,<2",
+    "sqlalchemy[asyncio]>=2.0,<2.1",
+    "tzdata>=2026.6",
+    "uvicorn>=0.30,<1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.27,<1",
+    "mypy>=1.11,<3",
+    "pytest>=8,<10",
+    "pytest-asyncio>=0.24,<2",
+    "ruff>=0.6,<1",
+    "types-passlib>=1.7.7.20260211",
+    "types-python-jose>=3.5.0.20260408",
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+
+[[tool.uv.index]]
+url = "https://mirrors.aliyun.com/pypi/simple/"
+default = true
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.14"
+plugins = ["pydantic.mypy"]
+strict = true
+files = ["app", "migrations"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]

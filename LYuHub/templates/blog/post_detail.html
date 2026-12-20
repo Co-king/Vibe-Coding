@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} | 林雨 | LYuHub{% endblock %}
+
+{% block content %}
+<main class="content-section article-page">
+  <article class="article-body">
+    <a class="article-category" href="{% url 'category' post.category.slug %}">{{ post.category.name }}</a>
+    <h1 class="section-heading article-title">{{ post.title }}</h1>
+    <time class="content-meta" datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"Y-m-d" }}</time>
+    {% if post.get_cover_url %}<img class="article-cover" src="{{ post.get_cover_url }}" alt="{{ post.title }}">{% endif %}
+    {% if body_parts %}
+    <div class="article-text">
+      {% for part in body_parts %}
+        {% if part.image %}
+        <figure class="article-figure">
+          <img src="{{ part.image.get_absolute_url }}" alt="{{ part.image.alt_text }}" loading="lazy">
+          {% if part.image.alt_text %}<figcaption>{{ part.image.alt_text }}</figcaption>{% endif %}
+        </figure>
+        {% else %}{{ part.html|safe }}{% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if post.attachments.all %}
+    <section class="attachment-section" aria-labelledby="attachment-title">
+      <h2 id="attachment-title">相关文件</h2>
+      <ul>
+        {% for attachment in post.attachments.all %}
+        <li><a href="{{ attachment.get_absolute_url }}" {% if attachment.is_html %}target="_blank" rel="noopener noreferrer"{% else %}download{% endif %}>{{ attachment.title }}{% if attachment.is_html %}（打开页面）{% else %}（下载）{% endif %}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </article>
+</main>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main id="home">
+    <div class="logo-frame" id="logo-frame">
+      <svg id="output-svg" viewBox="0 0 2000 1262" role="img" aria-labelledby="logo-title logo-description">
+        <title id="logo-title">林雨 LYu</title>
+        <desc id="logo-description">以发光白色轮廓呈现的林雨 LYu 品牌标志</desc>
+        <defs>
+          <linearGradient id="fill-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="2000" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="1">
+              <animate attributeName="offset" from="0" to="1" dur="1.5s" begin=".25s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" />
+            </stop>
+            <stop offset="0" stop-color="#fff" stop-opacity="0">
+              <animate attributeName="offset" from="0" to="1" dur="1.5s" begin=".25s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" />
+            </stop>
+          </linearGradient>
+          <filter id="thick-glass" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="blur" />
+            <feFlood flood-color="rgba(255,255,255,.22)" result="glow-color" />
+            <feComposite in="glow-color" in2="blur" operator="in" result="soft-glow" />
+            <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur-alpha" />
+            <feSpecularLighting in="blur-alpha" surfaceScale="6" specularConstant=".85" specularExponent="45" result="specular" lighting-color="#fff">
+              <fePointLight id="filter-light" x="1000" y="600" z="300" />
+            </feSpecularLighting>
+            <feComposite in="specular" in2="SourceAlpha" operator="in" result="specular-highlight" />
+            <feMorphology operator="erode" radius="2" in="SourceAlpha" result="eroded" />
+            <feGaussianBlur in="eroded" stdDeviation="4" result="eroded-blur" />
+            <feComposite in="eroded-blur" in2="SourceAlpha" operator="out" result="inner-shadow-mask" />
+            <feFlood flood-color="rgba(0,0,0,.4)" result="shadow-color" />
+            <feComposite in="shadow-color" in2="inner-shadow-mask" operator="in" result="inner-shadow" />
+            <feMerge>
+              <feMergeNode in="soft-glow" />
+              <feMergeNode in="SourceGraphic" />
+              <feMergeNode in="inner-shadow" />
+              <feMergeNode in="specular-highlight" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <g id="chinese-mark" transform="matrix(1.5 0 0 1.15 -30 384)">
+          <path d="M 256 38 L 263 38 L 282 47 L 297 61 L 297 67 L 290 85 L 287 106 L 294 102 L 313 102 L 324 107 L 335 119 L 334 125 L 327 132 L 293 148 L 285 154 L 284 172 L 286 174 L 311 184 L 349 191 L 376 189 L 403 180 L 407 182 L 404 202 L 389 244 L 382 257 L 374 265 L 366 269 L 356 270 L 335 260 L 316 243 L 313 238 L 296 225 L 291 218 L 285 215 L 287 261 L 292 287 L 292 303 L 287 321 L 281 326 L 271 326 L 263 323 L 238 300 L 214 284 L 209 275 L 208 269 L 217 277 L 229 282 L 257 284 L 261 281 L 259 194 L 257 185 L 254 185 L 252 180 L 244 172 L 240 171 L 237 175 L 231 177 L 234 200 L 251 186 L 253 187 L 240 206 L 235 222 L 236 237 L 232 252 L 227 259 L 224 258 L 221 260 L 211 244 L 207 228 L 207 221 L 211 216 L 216 199 L 219 179 L 204 170 L 197 161 L 195 153 L 196 144 L 213 146 L 236 137 L 257 124 L 261 62 L 257 56 L 257 52 L 250 51 L 246 48 L 248 42 Z M 138 41 L 161 47 L 174 57 L 176 70 L 171 98 L 190 100 L 198 103 L 200 110 L 205 115 L 204 125 L 198 135 L 183 147 L 169 153 L 165 164 L 165 184 L 171 189 L 182 191 L 196 199 L 205 210 L 206 221 L 203 225 L 193 227 L 189 223 L 167 212 L 165 213 L 165 232 L 167 239 L 165 244 L 169 276 L 169 297 L 164 318 L 161 321 L 150 320 L 129 302 L 124 288 L 114 274 L 111 266 L 111 262 L 113 262 L 120 273 L 133 284 L 140 285 L 142 283 L 144 278 L 145 256 L 144 200 L 139 202 L 127 221 L 112 255 L 104 248 L 95 231 L 99 213 L 108 192 L 109 167 L 114 167 L 127 183 L 127 204 L 140 195 L 132 186 L 132 182 L 144 181 L 142 166 L 128 168 L 111 160 L 97 144 L 93 131 L 93 127 L 111 130 L 125 127 L 141 120 L 145 116 L 147 55 L 136 46 L 136 42 Z" />
+          <path d="M 663 54 L 677 57 L 692 65 L 700 73 L 705 89 L 708 86 L 708 90 L 704 98 L 694 105 L 678 110 L 671 107 L 657 107 L 640 113 L 639 122 L 641 128 L 636 143 L 635 162 L 685 152 L 703 147 L 711 140 L 721 140 L 749 157 L 778 184 L 781 189 L 781 206 L 769 217 L 766 227 L 753 250 L 748 272 L 738 299 L 728 314 L 716 325 L 703 325 L 682 316 L 675 308 L 665 285 L 637 264 L 638 295 L 634 299 L 631 310 L 625 313 L 618 313 L 612 310 L 601 299 L 590 280 L 584 275 L 578 273 L 577 275 L 569 275 L 545 264 L 552 301 L 543 312 L 536 312 L 525 303 L 515 291 L 506 237 L 507 227 L 504 212 L 488 213 L 481 208 L 481 204 L 484 202 L 497 202 L 504 198 L 496 179 L 504 179 L 515 183 L 521 190 L 521 193 L 523 193 L 545 185 L 602 172 L 605 170 L 607 164 L 608 127 L 601 128 L 583 140 L 550 148 L 546 152 L 543 152 L 568 125 L 568 122 L 554 116 L 543 106 L 538 98 L 536 85 L 542 80 L 558 80 L 649 57 L 651 55 Z M 707 168 L 668 176 L 669 180 L 689 187 L 693 191 L 693 204 L 687 212 L 672 215 L 658 222 L 658 225 L 669 225 L 691 235 L 696 244 L 700 241 L 716 178 L 716 172 L 711 168 Z M 661 178 L 657 180 L 657 182 L 666 181 L 666 178 Z M 648 182 L 636 185 L 637 215 L 643 213 L 648 204 L 657 195 L 657 192 L 653 190 L 653 182 Z M 597 193 L 552 200 L 534 207 L 541 247 L 544 249 L 547 246 L 558 228 L 558 222 L 551 220 L 547 215 L 548 211 L 555 206 L 569 207 L 585 212 L 592 220 L 592 228 L 590 231 L 586 231 L 576 228 L 567 228 L 554 243 L 552 247 L 553 251 L 584 239 L 601 230 L 603 228 L 605 193 Z M 639 230 L 636 233 L 636 260 L 678 269 L 689 269 L 694 260 L 693 257 L 668 253 L 653 260 L 652 257 L 660 241 L 646 237 L 641 230 Z M 601 248 L 589 263 L 589 269 L 601 269 L 603 249 Z" />
+        </g>
+        <path d="M 1382 748.5 L 1378 748.9 1177 748.9 1174 748.6 1173 747.6 1173 746 1173.8 744 1289.9 492 1292 488.2 1294 487.1 1403 486.9 1405 487 1406.8 488 1406.7 490 1405.4 493 1312.6 690 1311.7 693 1312.1 694 1313 694.5 1315 694.7 1403 694.7 1406 695.1 1406.8 696 1406.8 697 1406.2 699 1384.3 746 1383 747.9 1382 748.5 Z" />
+        <path d="M 1534 748.1 L 1532 748.8 1530 748.9 1440 748.9 1437 748.2 1436.6 747 1437.6 744 1463.8 687 1551.8 496 1555.9 488 1557 487.3 1560 486.9 1655 487.1 1656.1 488 1656.3 489 1655.2 492 1536.1 745 1534 748.1 Z" />
+        <path d="M 1590 545 L 1680 545 1635 650 C 1612 700 1608 738 1641 748 C 1674 758 1695 731 1711 696 L 1779 545 1869 545 1780 720 C 1750 748 1704 749 1638 749 C 1570 749 1532 739 1532 715 C 1532 704 1539 684 1549 661 Z" />
+        <path d="M 1471 650.8 L 1469.6 650 1468 646 1416.7 492 1416 489 1416.3 488 1418 487 1420 486.9 1541 486.9 1545 487.4 1545.8 489 1544.3 493 1473.5 647 1472 649.9 1471 650.8 Z" />
+      </svg>
+    </div>
+    <p class="tagline" aria-label="坐而言不如起而行"><span aria-hidden="true">坐而言不如起而行</span></p>
+  </main>
+
+  <section class="content-section" id="fun" aria-labelledby="fun-title">
+    <div class="section-title-row">
+      <h2 class="section-heading" id="fun-title">趣味前端</h2>
+      <a class="more-link" href="{% url 'work-list' %}">查看更多<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+    </div>
+    <div class="content-list">
+{% for work in works %}
+      {% if work %}
+      <article class="content-item"><a class="post-card-link" href="{{ work.get_launch_url }}" target="_blank" rel="noopener noreferrer">{% if work.get_cover_url %}<img class="post-card-cover" src="{{ work.get_cover_url }}" alt="{{ work.title }}" loading="lazy">{% endif %}<h3>{{ work.title }}</h3>{% if work.summary %}<p>{{ work.summary }}</p>{% endif %}<span class="content-meta">打开作品 ↗</span></a></article>
+      {% else %}<article class="content-item empty-card"><span class="empty-state">暂无内容</span></article>{% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="content-section" id="notes" aria-labelledby="notes-title">
+    <div class="section-title-row">
+      <h2 class="section-heading" id="notes-title">开发随笔</h2>
+      <a class="more-link" href="{% url 'category' 'notes' %}">查看更多<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+    </div>
+    <div class="content-list">
+{% for post in previews.notes %}
+      {% if post %}
+      <article class="content-item"><div><a class="post-card-link" href="{{ post.get_absolute_url }}">{% if post.get_cover_url %}<img class="post-card-cover" src="{{ post.get_cover_url }}" alt="" loading="lazy">{% endif %}<h3>{{ post.title }}</h3></a>{% for label in post.category_labels %}<span class="content-meta post-category-label">{{ label }}</span>{% endfor %}{% if post.summary %}<p>{{ post.summary }}</p>{% endif %}</div><time class="content-meta" datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"Y-m-d" }}</time></article>
+      {% else %}<article class="content-item empty-card"><span class="empty-state">暂无内容</span></article>{% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="content-section" id="favorites" aria-labelledby="favorites-title">
+    <div class="section-title-row">
+      <h2 class="section-heading" id="favorites-title">个人收藏</h2>
+      <a class="more-link" href="{% url 'favorite-list' %}">查看更多<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+    </div>
+    <div class="content-list">
+      {% include "blog/includes/favorite_cards.html" %}
+    </div>
+  </section>
+
+  <section class="content-section about-section" id="about" aria-labelledby="about-title">
+    <h2 class="section-heading" id="about-title">关于我</h2>
+    <div class="social-links" aria-label="社交平台">
+      {% if social_urls.bili %}<a class="social-icon bili" aria-label="哔哩哔哩" title="哔哩哔哩" href="{{ social_urls.bili }}" target="_blank" rel="noopener noreferrer">{% else %}<span class="social-icon bili" aria-label="哔哩哔哩" title="哔哩哔哩" role="img">{% endif %}<svg viewBox="0 0 512 512" aria-hidden="true"><path d="M488.6 104.1c16.7 18.1 24.4 39.7 23.3 65.7l0 202.4c-.4 26.4-9.2 48.1-26.5 65.1-17.2 17-39.1 25.9-65.5 26.7L92 464c-26.4-.8-48.2-9.8-65.3-27.2-17.1-17.4-26-40.3-26.7-68.6L0 169.8c.8-26 9.7-47.6 26.7-65.7 17.1-16.3 38.8-25.3 65.3-26.1l29.4 0-25.4-25.8c-5.7-5.7-8.6-13-8.6-21.8s2.9-16.1 8.6-21.8 13-8.6 21.9-8.6 16.1 2.9 21.9 8.6l73.3 69.4 88 0 74.5-69.4C381.7 2.9 389.2 0 398 0s16.1 2.9 21.9 8.6c5.7 5.7 8.6 13 8.6 21.8s-2.9 16.1-8.6 21.8L394.6 78 423.9 78c26.4 .8 48 9.8 64.7 26.1zm-38.8 69.7c-.4-9.6-3.7-17.4-10.7-23.5-5.2-6.1-14-9.4-22.7-9.8l-320.4 0c-9.6 .4-17.4 3.7-23.6 9.8-6.1 6.1-9.4 13.9-9.8 23.5l0 194.4c0 9.2 3.3 17 9.8 23.5s14.4 9.8 23.6 9.8l320.4 0c9.2 0 17-3.3 23.3-9.8s9.7-14.3 10.1-23.5l0-194.4zM185.5 216.5c6.3 6.3 9.7 14.1 10.1 23.2l0 33.3c-.4 9.2-3.7 16.9-9.8 23.2-6.2 6.3-14 9.5-23.6 9.5s-17.5-3.2-23.6-9.5-9.4-14-9.8-23.2l0-33.3c.4-9.1 3.8-16.9 10.1-23.2s13.2-9.6 23.3-10c9.2 .4 17 3.7 23.3 10zm191.5 0c6.3 6.3 9.7 14.1 10.1 23.2l0 33.3c-.4 9.2-3.7 16.9-9.8 23.2s-14 9.5-23.6 9.5-17.4-3.2-23.6-9.5c-7-6.3-9.4-14-9.7-23.2l0-33.3c.3-9.1 3.7-16.9 10-23.2s14.1-9.6 23.3-10c9.2 .4 17 3.7 23.3 10z" /></svg>{% if social_urls.bili %}</a>{% else %}</span>{% endif %}
+      {% if social_urls.douyin %}<a class="social-icon douyin" aria-label="抖音" title="抖音" href="{{ social_urls.douyin }}" target="_blank" rel="noopener noreferrer">{% else %}<span class="social-icon douyin" aria-label="抖音" title="抖音" role="img">{% endif %}<svg viewBox="0 0 448 512" aria-hidden="true"><path d="M448.5 209.9c-44 .1-87-13.6-122.8-39.2l0 178.7c0 33.1-10.1 65.4-29 92.6s-45.6 48-76.6 59.6-64.8 13.5-96.9 5.3-60.9-25.9-82.7-50.8-35.3-56-39-88.9 2.9-66.1 18.6-95.2 40-52.7 69.6-67.7 62.9-20.5 95.7-16l0 89.9c-15-4.7-31.1-4.6-46 .4s-27.9 14.6-37 27.3-14 28.1-13.9 43.9 5.2 31 14.5 43.7 22.4 22.1 37.4 26.9 31.1 4.8 46-.1 28-14.4 37.2-27.1 14.2-28.1 14.2-43.8l0-349.4 88 0c-.1 7.4 .6 14.9 1.9 22.2 3.1 16.3 9.4 31.9 18.7 45.7s21.3 25.6 35.2 34.6c19.9 13.1 43.2 20.1 67 20.1z" /></svg>{% if social_urls.douyin %}</a>{% else %}</span>{% endif %}
+      {% if social_urls.weibo %}<a class="social-icon weibo" aria-label="微博" title="微博" href="{{ social_urls.weibo }}" target="_blank" rel="noopener noreferrer">{% else %}<span class="social-icon weibo" aria-label="微博" title="微博" role="img">{% endif %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z" /></svg>{% if social_urls.weibo %}</a>{% else %}</span>{% endif %}
+    </div>
+  </section>
+{% endblock %}

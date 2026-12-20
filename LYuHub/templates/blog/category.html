@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }} | 林雨 | LYuHub{% endblock %}
+
+{% block content %}
+<main class="content-section category-page">
+  <div class="section-title-row">
+    <h1 class="section-heading">{{ category.name }}</h1>
+    <a class="more-link" href="{% url 'home' %}">返回首页</a>
+  </div>
+  <div class="content-list category-list">
+    {% for post in posts %}
+    <article class="content-item">
+      <div>
+        {% if post.get_cover_url %}<img class="post-card-cover" src="{{ post.get_cover_url }}" alt="" loading="lazy">{% endif %}
+        <h2><a class="post-card-link" href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+        {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
+      </div>
+      <time class="content-meta" datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"Y-m-d" }}</time>
+    </article>
+    {% empty %}
+    <p class="empty-state">暂无内容</p>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}

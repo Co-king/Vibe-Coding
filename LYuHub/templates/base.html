@@ -1,0 +1,27 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>{% block title %}林雨 | LYuHub{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'blog/css/site.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <canvas id="grid-canvas" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <a class="brand" href="{% url 'home' %}" aria-label="林雨 LYuHub 首页">LYu<span>Hub</span></a>
+    <nav class="main-nav" aria-label="主导航">
+      {% for item in nav_categories %}
+      <a href="{% url 'home' %}#{{ item.slug }}">{{ item.name }}</a>
+      {% endfor %}
+      <a href="{% url 'home' %}#about">关于我</a>
+    </nav>
+  </header>
+  {% block content %}{% endblock %}
+  <script src="{% static 'blog/js/site.js' %}" defer></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

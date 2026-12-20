@@ -1,0 +1,8 @@
+/backend/.env
+/ai-agent/.env
+/backend/.venv/
+/.call-recordings/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/

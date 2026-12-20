@@ -1,0 +1,106 @@
+:root {
+  --blog-editor-bg: #fff;
+  --blog-editor-fg: #202124;
+  --blog-editor-muted: #737780;
+  --blog-editor-border: #c8d9ef;
+  --blog-editor-toolbar: #f8fbff;
+  --blog-editor-hover: #e6edf7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --blog-editor-bg: #1f2329;
+    --blog-editor-fg: #e6e8eb;
+    --blog-editor-muted: #a0a7b2;
+    --blog-editor-border: #4b5665;
+    --blog-editor-toolbar: #292f38;
+    --blog-editor-hover: #394352;
+  }
+}
+
+html[data-theme="dark"] {
+  --blog-editor-bg: #1f2329;
+  --blog-editor-fg: #e6e8eb;
+  --blog-editor-muted: #a0a7b2;
+  --blog-editor-border: #4b5665;
+  --blog-editor-toolbar: #292f38;
+  --blog-editor-hover: #394352;
+}
+
+.blog-richtext-source {
+  display: none !important;
+}
+
+.richtext-form-row .flex-container {
+  display: block;
+}
+
+.richtext-form-row label {
+  width: auto;
+  min-width: 0;
+  padding: 0 0 8px;
+  font-weight: 600;
+}
+
+.blog-richtext-editor {
+  color: var(--blog-editor-fg);
+  background: var(--blog-editor-bg);
+}
+
+.blog-richtext-editor .ql-toolbar.ql-snow {
+  border: 1px solid var(--blog-editor-border);
+  border-radius: 6px 6px 0 0;
+  background: var(--blog-editor-toolbar);
+}
+
+.blog-richtext-editor .ql-container.ql-snow {
+  border: 1px solid var(--blog-editor-border);
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+  background: var(--blog-editor-bg);
+}
+
+.blog-richtext-editor .ql-editor {
+  min-height: 300px;
+  color: var(--blog-editor-fg);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.blog-richtext-editor .ql-editor.ql-blank::before {
+  color: var(--blog-editor-muted);
+  opacity: 1;
+}
+
+.blog-richtext-editor .ql-snow .ql-stroke {
+  stroke: var(--blog-editor-fg);
+}
+
+.blog-richtext-editor .ql-snow .ql-fill,
+.blog-richtext-editor .ql-snow .ql-stroke.ql-fill {
+  fill: var(--blog-editor-fg);
+}
+
+.blog-richtext-editor .ql-snow .ql-picker {
+  color: var(--blog-editor-fg);
+}
+
+.blog-richtext-editor .ql-snow .ql-picker-options,
+.blog-richtext-editor .ql-snow .ql-tooltip {
+  color: var(--blog-editor-fg);
+  border-color: var(--blog-editor-border);
+  background: var(--blog-editor-bg);
+}
+
+.blog-richtext-editor .ql-snow .ql-picker-options {
+  box-shadow: 0 2px 8px rgb(0 0 0 / 22%);
+}
+
+.blog-richtext-editor .ql-snow button:hover,
+.blog-richtext-editor .ql-snow button:focus,
+.blog-richtext-editor .ql-snow .ql-picker-label:hover,
+.blog-richtext-editor .ql-snow .ql-picker-label:focus,
+.blog-richtext-editor .ql-snow .ql-picker-item:hover {
+  color: var(--blog-editor-fg);
+  background: var(--blog-editor-hover);
+}

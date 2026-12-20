@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}趣味前端 | 林雨 | LYuHub{% endblock %}
+
+{% block content %}
+<main class="content-section category-page">
+  <div class="section-title-row">
+    <h1 class="section-heading">趣味前端</h1>
+    <a class="more-link" href="{% url 'home' %}#fun">返回首页</a>
+  </div>
+  <div class="content-list category-list">
+    {% for work in works %}
+    <article class="content-item">
+      <a class="post-card-link" href="{{ work.get_launch_url }}" target="_blank" rel="noopener noreferrer">
+        {% if work.get_cover_url %}<img class="post-card-cover" src="{{ work.get_cover_url }}" alt="{{ work.title }}" loading="lazy">{% endif %}
+        <h2>{{ work.title }}</h2>
+        {% if work.summary %}<p>{{ work.summary }}</p>{% endif %}
+        <span class="content-meta">打开作品 ↗</span>
+      </a>
+    </article>
+    {% empty %}
+    <p class="empty-state">暂无内容</p>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}
